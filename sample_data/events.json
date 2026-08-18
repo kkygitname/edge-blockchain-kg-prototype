@@ -1,0 +1,71 @@
+[
+  {
+    "edge_node": "edge-north-01",
+    "event": {
+      "event_id": "evt-001",
+      "event_type": "road_observation",
+      "source": "camera-17",
+      "timestamp": "2026-08-18T06:05:00Z",
+      "entities": [
+        {"id": "road-A12", "type": "Road", "attributes": {"name": "A12"}},
+        {"id": "North-1", "type": "Location", "attributes": {"name": "North Sector"}}
+      ],
+      "relations": [
+        {"source": "road-A12", "target": "North-1", "type": "LOCATED_IN"}
+      ],
+      "measurements": {"water_depth_cm": 18, "traffic_speed_kmh": 12},
+      "metadata": {"quality": "edge-validated"}
+    }
+  },
+  {
+    "edge_node": "edge-north-02",
+    "event": {
+      "event_id": "evt-002",
+      "event_type": "unit_status",
+      "source": "rescue-operations",
+      "timestamp": "2026-08-18T06:08:00Z",
+      "entities": [
+        {"id": "team-alpha", "type": "ResponseTeam", "attributes": {"status": "available"}},
+        {"id": "sector-north", "type": "Location", "attributes": {"name": "North Sector"}}
+      ],
+      "relations": [
+        {"source": "team-alpha", "target": "sector-north", "type": "DEPLOYED_TO"}
+      ],
+      "measurements": {"personnel": 6, "vehicles": 2}
+    }
+  },
+  {
+    "edge_node": "edge-east-01",
+    "event": {
+      "event_id": "evt-003",
+      "event_type": "shelter_status",
+      "source": "shelter-sensor-3",
+      "timestamp": "2026-08-18T06:10:00Z",
+      "entities": [
+        {"id": "shelter-3", "type": "Shelter", "attributes": {"capacity": 120}},
+        {"id": "sector-east", "type": "Location", "attributes": {"name": "East Sector"}}
+      ],
+      "relations": [
+        {"source": "shelter-3", "target": "sector-east", "type": "LOCATED_IN"}
+      ],
+      "measurements": {"occupancy": 83, "power_available": 1}
+    }
+  },
+  {
+    "edge_node": "edge-logistics-01",
+    "event": {
+      "event_id": "evt-004",
+      "event_type": "cross_system_unit_report",
+      "source": "logistics-system",
+      "timestamp": "2026-08-18T06:12:00Z",
+      "entities": [
+        {"id": "TEAM_ALPHA", "type": "OperationalUnit", "attributes": {"readiness": "ready"}},
+        {"id": "N01", "type": "Location", "attributes": {"display_name": "Sector North"}}
+      ],
+      "relations": [
+        {"source": "TEAM_ALPHA", "target": "N01", "type": "LOCATED_IN"}
+      ],
+      "measurements": {"supply_level_pct": 84}
+    }
+  }
+]

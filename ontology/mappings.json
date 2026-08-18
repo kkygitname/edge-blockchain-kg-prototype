@@ -1,0 +1,29 @@
+{
+  "entity_types": {
+    "Agent": "Agent",
+    "Organization": "Organization",
+    "ResponseTeam": "ResponseTeam",
+    "OperationalUnit": "ResponseTeam",
+    "Person": "Person",
+    "Location": "Location",
+    "Asset": "Asset",
+    "Infrastructure": "Infrastructure",
+    "Road": "Road",
+    "Facility": "Facility",
+    "Shelter": "Shelter"
+  },
+  "relation_types": {
+    "LOCATED_IN": "locatedIn",
+    "DEPLOYED_TO": "deployedTo",
+    "RELATED_TO": "relatedTo"
+  },
+  "entity_aliases": {
+    "road-A12": "road-a12",
+    "A12": "road-a12",
+    "North-1": "sector-north",
+    "N01": "sector-north",
+    "Sector North": "sector-north",
+    "TEAM_ALPHA": "team-alpha",
+    "ALPHA": "team-alpha"
+  }
+}

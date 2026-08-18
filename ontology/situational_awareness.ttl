@@ -1,0 +1,81 @@
+@prefix tko: <https://example.org/trusted-kg/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/trusted-kg/ontology> a owl:Ontology ;
+    rdfs:label "Trusted Situational Awareness Ontology" ;
+    rdfs:comment "A compact demonstration ontology for integrating heterogeneous edge observations with verifiable provenance." .
+
+### Classes
+
+tko:Entity a owl:Class ; rdfs:label "Entity" .
+tko:Agent a owl:Class ; rdfs:subClassOf tko:Entity ; rdfs:label "Agent" .
+tko:Organization a owl:Class ; rdfs:subClassOf tko:Agent ; rdfs:label "Organization" .
+tko:ResponseTeam a owl:Class ; rdfs:subClassOf tko:Organization ; rdfs:label "Response Team" .
+tko:Person a owl:Class ; rdfs:subClassOf tko:Agent ; rdfs:label "Person" .
+
+tko:Place a owl:Class ; rdfs:subClassOf tko:Entity ; rdfs:label "Place" .
+tko:Location a owl:Class ; rdfs:subClassOf tko:Place ; rdfs:label "Location" .
+
+tko:Asset a owl:Class ; rdfs:subClassOf tko:Entity ; rdfs:label "Asset" .
+tko:Infrastructure a owl:Class ; rdfs:subClassOf tko:Asset ; rdfs:label "Infrastructure" .
+tko:Road a owl:Class ; rdfs:subClassOf tko:Infrastructure ; rdfs:label "Road" .
+tko:Facility a owl:Class ; rdfs:subClassOf tko:Infrastructure ; rdfs:label "Facility" .
+tko:Shelter a owl:Class ; rdfs:subClassOf tko:Facility ; rdfs:label "Shelter" .
+
+tko:Event a owl:Class ; rdfs:subClassOf tko:Entity ; rdfs:label "Event" .
+tko:Observation a owl:Class ; rdfs:subClassOf tko:Event ; rdfs:label "Observation" .
+tko:SourceSystem a owl:Class ; rdfs:subClassOf tko:Agent ; rdfs:label "Source System" .
+tko:EdgeNode a owl:Class ; rdfs:subClassOf tko:Agent ; rdfs:label "Edge Node" .
+tko:Measurement a owl:Class ; rdfs:subClassOf tko:Entity ; rdfs:label "Measurement" .
+tko:Attribute a owl:Class ; rdfs:subClassOf tko:Entity ; rdfs:label "Attribute" .
+tko:RelationAssertion a owl:Class ; rdfs:subClassOf rdf:Statement ; rdfs:label "Relation Assertion" .
+
+### Object properties
+
+tko:relatedTo a owl:ObjectProperty ;
+    rdfs:domain tko:Entity ; rdfs:range tko:Entity ; rdfs:label "related to" .
+
+tko:locatedIn a owl:ObjectProperty ;
+    rdfs:subPropertyOf tko:relatedTo ;
+    rdfs:domain tko:Entity ; rdfs:range tko:Location ; rdfs:label "located in" .
+
+tko:deployedTo a owl:ObjectProperty ;
+    rdfs:subPropertyOf tko:locatedIn ;
+    rdfs:domain tko:ResponseTeam ; rdfs:range tko:Location ; rdfs:label "deployed to" .
+
+tko:mentions a owl:ObjectProperty ;
+    rdfs:domain tko:Observation ; rdfs:range tko:Entity ; rdfs:label "mentions" .
+
+tko:producedBy a owl:ObjectProperty ;
+    rdfs:domain tko:Observation ; rdfs:range tko:SourceSystem ; rdfs:label "produced by" .
+
+tko:ingestedBy a owl:ObjectProperty ;
+    rdfs:domain tko:Observation ; rdfs:range tko:EdgeNode ; rdfs:label "ingested by" .
+
+tko:supportedBy a owl:ObjectProperty ;
+    rdfs:domain tko:RelationAssertion ; rdfs:range tko:Observation ; rdfs:label "supported by" .
+
+tko:hasMeasurement a owl:ObjectProperty ;
+    rdfs:domain tko:Observation ; rdfs:range tko:Measurement ; rdfs:label "has measurement" .
+
+tko:hasAttribute a owl:ObjectProperty ;
+    rdfs:domain tko:Entity ; rdfs:range tko:Attribute ; rdfs:label "has attribute" .
+
+### Datatype properties
+
+tko:eventId a owl:DatatypeProperty ; rdfs:domain tko:Observation ; rdfs:range xsd:string .
+tko:eventType a owl:DatatypeProperty ; rdfs:domain tko:Observation ; rdfs:range xsd:string .
+tko:observedAt a owl:DatatypeProperty ; rdfs:domain tko:Observation ; rdfs:range xsd:dateTime .
+tko:payloadHash a owl:DatatypeProperty ; rdfs:domain tko:Observation ; rdfs:range xsd:string .
+tko:blockHash a owl:DatatypeProperty ; rdfs:domain tko:Observation ; rdfs:range xsd:string .
+tko:canonicalId a owl:DatatypeProperty ; rdfs:domain tko:Entity ; rdfs:range xsd:string .
+tko:alias a owl:DatatypeProperty ; rdfs:domain tko:Entity ; rdfs:range xsd:string .
+tko:measurementName a owl:DatatypeProperty ; rdfs:domain tko:Measurement ; rdfs:range xsd:string .
+tko:measurementValue a owl:DatatypeProperty ; rdfs:domain tko:Measurement .
+tko:attributeName a owl:DatatypeProperty ; rdfs:domain tko:Attribute ; rdfs:range xsd:string .
+tko:attributeValue a owl:DatatypeProperty ; rdfs:domain tko:Attribute .
+tko:edgeFeatureName a owl:DatatypeProperty ; rdfs:range xsd:string .
+tko:edgeFeatureValue a owl:DatatypeProperty .
